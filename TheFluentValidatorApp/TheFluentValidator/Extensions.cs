@@ -12,6 +12,7 @@ namespace TheFluentValidator
 
         public static bool IsSensitive(this string data)
         {
+            if (string.IsNullOrEmpty(data)) return false;
             if (data.Contains("Password",StringComparison.OrdinalIgnoreCase) || data.Contains("Secret", StringComparison.OrdinalIgnoreCase) || data.Contains("Key", StringComparison.OrdinalIgnoreCase))
             {
                 return true;
@@ -24,11 +25,13 @@ namespace TheFluentValidator
 
         public static string Truncate(this string longString, int amount)
         {
-            return longString.Substring(0, amount).TrimEnd() + "...";
+            if (string.IsNullOrEmpty(longString)) return longString; 
+            return longString.Length <= amount ? longString : longString.Substring(0, amount).TrimEnd() + "...";
         }
 
         public static string Slugify(this string title)
         {
+            if (string.IsNullOrEmpty(title)) return ""; 
             title =  Regex.Replace(title, @"[^a-zA-Z0-9\s-]", "").ToLower(); 
             return title.Replace(" ", "-"); 
         }
